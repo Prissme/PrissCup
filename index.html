@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrissCup - Tournois Brawl Stars</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <h1 class="hero__title">PrissCup</h1>
+        <p class="hero__subtitle">
+          Organise, inscris et gère tes tournois Brawl Stars en un clin d'œil.
+        </p>
+        <a class="hero__cta" href="#inscription">Commencer une inscription</a>
+      </div>
+      <img
+        class="hero__illustration"
+        src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92eee?auto=format&fit=crop&w=800&q=80"
+        alt="Joueurs e-sport"
+      />
+    </header>
+
+    <main class="layout">
+      <section class="card" id="tournois">
+        <div class="card__header">
+          <h2>Tournois PrissCup</h2>
+          <button id="creerTournoi" class="button button--ghost">
+            + Nouveau tournoi
+          </button>
+        </div>
+        <p class="card__intro">
+          Sélectionne un tournoi pour consulter ses détails, les équipes inscrites
+          et l'état du check-in.
+        </p>
+        <ul id="listeTournois" class="list"></ul>
+      </section>
+
+      <section class="card" id="details">
+        <div class="card__header">
+          <h2 id="tournoiTitre">Sélectionne un tournoi</h2>
+          <span id="tournoiDate" class="badge"></span>
+        </div>
+        <p id="tournoiDescription" class="card__intro">
+          Choisis un tournoi dans la liste pour afficher les informations.
+        </p>
+
+        <div class="card__split">
+          <div>
+            <h3>Équipes inscrites</h3>
+            <ul id="listeEquipes" class="list list--bordered"></ul>
+          </div>
+          <aside class="panel" id="statsPanel">
+            <h3>Statistiques</h3>
+            <dl class="stats">
+              <div>
+                <dt>Total équipes</dt>
+                <dd id="statTotal">0</dd>
+              </div>
+              <div>
+                <dt>Check-in validés</dt>
+                <dd id="statCheckin">0</dd>
+              </div>
+              <div>
+                <dt>Places disponibles</dt>
+                <dd id="statPlaces">0</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="card" id="inscription">
+        <div class="card__header">
+          <h2>Inscrire une équipe</h2>
+        </div>
+        <form id="inscriptionForm" class="form">
+          <label class="form__group">
+            <span>Tournoi</span>
+            <select id="tournoiSelect" required></select>
+          </label>
+          <label class="form__group">
+            <span>Nom de l'équipe</span>
+            <input
+              type="text"
+              id="nomEquipe"
+              placeholder="Les Brawlers de Feu"
+              required
+            />
+          </label>
+          <label class="form__group">
+            <span>Capitaine (pseudo)</span>
+            <input type="text" id="capitaine" placeholder="PrissStar" required />
+          </label>
+          <label class="form__group">
+            <span>Liste des joueurs</span>
+            <textarea
+              id="joueurs"
+              placeholder="Sépare les pseudos par des virgules"
+              rows="2"
+              required
+            ></textarea>
+          </label>
+          <button class="button" type="submit">Valider l'inscription</button>
+        </form>
+      </section>
+    </main>
+
+    <dialog id="tournoiModal" class="modal">
+      <form method="dialog" class="modal__content" id="tournoiForm">
+        <h2>Créer un tournoi</h2>
+        <label class="form__group">
+          <span>Nom du tournoi</span>
+          <input type="text" id="nouveauNom" required />
+        </label>
+        <label class="form__group">
+          <span>Date</span>
+          <input type="date" id="nouvelleDate" required />
+        </label>
+        <label class="form__group">
+          <span>Description</span>
+          <textarea id="nouvelleDescription" rows="3" required></textarea>
+        </label>
+        <label class="form__group">
+          <span>Capacité (équipes)</span>
+          <input type="number" id="nouvelleCapacite" min="2" value="16" required />
+        </label>
+        <menu class="modal__actions">
+          <button class="button button--ghost" value="cancel">Annuler</button>
+          <button class="button" value="default">Créer</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <template id="templateEquipe">
+      <li class="team">
+        <div>
+          <h4 class="team__name"></h4>
+          <p class="team__players"></p>
+          <span class="team__contact"></span>
+        </div>
+        <div class="team__actions">
+          <label class="switch">
+            <input type="checkbox" class="checkin" />
+            <span class="slider"></span>
+          </label>
+          <button class="button button--ghost button--small supprimer">
+            Supprimer
+          </button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
